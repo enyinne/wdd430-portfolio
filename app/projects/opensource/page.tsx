@@ -4,7 +4,8 @@ import { getProjects } from '@/lib/projects-db';
 export const instant = false;
 
 export default async function OpenSourceProjectsPage() {
-  const projects = await getProjects('opensource');
+    const projects = await getProjects('opensource');  
+  
 
   return (
     <main>

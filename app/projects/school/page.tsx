@@ -1,11 +1,9 @@
-
-import { getProjects } from '@/lib/projects-db';
+import { Suspense } from 'react';
+import SchoolProjectList from '@/components/SchoolProjectList';
 
 export const instant = false;
 
-export default async function SchoolProjectsPage() {
-  const projects = await getProjects('school');
-
+export default function SchoolProjectsPage() {
   return (
     <main>
       <h1 className="text-3xl font-bold">School Projects</h1>
@@ -14,30 +12,17 @@ export default async function SchoolProjectsPage() {
         Explore my academic and school projects.
       </p>
 
-      <div className="mt-6 space-y-6">
-        {projects.map((project) => (
-          <div key={project.id}>
-            <h2 className="text-xl font-bold">{project.title}</h2>
-            <p className="mt-2">{project.description}</p>
-
-            <p className="mt-2">
-              <strong>Technologies:</strong>{' '}
-              {project.technologies.join(', ')}
-            </p>
-
-            {project.link && (
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-600 underline"
-              >
-                View Project
-              </a>
-            )}
-          </div>
-        ))}
-      </div>
+      <Suspense
+        fallback={
+          <section className="mt-6 animate-pulse space-y-4">
+            <div className="h-7 w-64 rounded bg-slate-200" />
+            <div className="h-4 w-full rounded bg-slate-200" />
+            <div className="h-4 w-3/4 rounded bg-slate-200" />
+          </section>
+        }
+      >
+        <SchoolProjectList />
+      </Suspense>
     </main>
   );
 }
